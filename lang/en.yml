@@ -5,5 +5,5 @@ en:
     PRIORITYAUTOSET: 'Auto-set based on page depth'
     PRIORITYLEASTIMPORTANT: 'Least important'
     PRIORITYMOSTIMPORTANT: 'Most important'
-    PRIORITYNOTINDEXED: 'Not indexed'
+    PRIORITYNOTINDEXED: 'Unlisted'
     TABGOOGLESITEMAP: 'Google Sitemap'
