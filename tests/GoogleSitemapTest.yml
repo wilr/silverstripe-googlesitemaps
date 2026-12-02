@@ -13,3 +13,7 @@ Wilr\GoogleSitemaps\Tests\Model\OtherDataObject:
 Wilr\GoogleSitemaps\Tests\Model\UnviewableDataObject:
   Unviewable1:
     Priority: 0.4
+
+Wilr\GoogleSitemaps\Tests\Model\ExternalHostDataObject:
+  ExternalHostDataObjectTest1:
+    Priority: 0.5

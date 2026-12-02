@@ -8,6 +8,7 @@ use SilverStripe\Dev\FunctionalTest;
 use Wilr\GoogleSitemaps\Extensions\GoogleSitemapExtension;
 use Wilr\GoogleSitemaps\GoogleSitemap;
 use Wilr\GoogleSitemaps\GoogleSitemapGenerator;
+use Wilr\GoogleSitemaps\Tests\Model\ExternalHostDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\OtherDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\TestDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\UnviewableDataObject;
@@ -27,6 +28,7 @@ class GoogleSitemapStaticCacheTest extends FunctionalTest
     protected static $extra_dataobjects = [
         TestDataObject::class,
         OtherDataObject::class,
+        ExternalHostDataObject::class,
         UnviewableDataObject::class,
     ];
 

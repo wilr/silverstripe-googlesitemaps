@@ -14,6 +14,7 @@ use SilverStripe\ORM\DB;
 use SilverStripe\Versioned\Versioned;
 use Wilr\GoogleSitemaps\Extensions\GoogleSitemapExtension;
 use Wilr\GoogleSitemaps\GoogleSitemap;
+use Wilr\GoogleSitemaps\Tests\Model\ExternalHostDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\OtherDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\ShowInSearchPage;
 use Wilr\GoogleSitemaps\Tests\Model\SubclassedErrorPage;
@@ -42,6 +43,7 @@ class GoogleSitemapTest extends FunctionalTest
     protected static $extra_dataobjects = [
         TestDataObject::class,
         OtherDataObject::class,
+        ExternalHostDataObject::class,
         UnviewableDataObject::class,
         ShowInSearchPage::class,
         SubclassedErrorPage::class,
@@ -77,6 +79,17 @@ class GoogleSitemapTest extends FunctionalTest
         $used->setPrivate();
 
         $this->assertFalse($used->canIncludeInGoogleSitemap());
+    }
+
+    public function testCanIncludeInGoogleSitemapHostMismatchValidationDefaultsToTrue(): void
+    {
+        GoogleSitemap::register_dataobject(ExternalHostDataObject::class);
+        $used = $this->objFromFixture(ExternalHostDataObject::class, 'ExternalHostDataObjectTest1');
+        $this->assertFalse($used->canIncludeInGoogleSitemap());
+
+        Config::modify()->set(ExternalHostDataObject::class, 'validate_host_matching', false);
+
+        $this->assertTrue($used->canIncludeInGoogleSitemap());
     }
 
     public function testIndexFileWithCustomRoute(): void
