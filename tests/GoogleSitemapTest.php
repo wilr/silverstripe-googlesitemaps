@@ -13,8 +13,8 @@ use SilverStripe\Forms\Tab;
 use SilverStripe\ORM\DB;
 use SilverStripe\Versioned\Versioned;
 use Wilr\GoogleSitemaps\Extensions\GoogleSitemapExtension;
-use Wilr\GoogleSitemaps\Tests\Model\ExternalHostDataObject;
 use Wilr\GoogleSitemaps\GoogleSitemap;
+use Wilr\GoogleSitemaps\Tests\Model\ExternalHostDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\OtherDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\ShowInSearchPage;
 use Wilr\GoogleSitemaps\Tests\Model\SubclassedErrorPage;
@@ -83,15 +83,13 @@ class GoogleSitemapTest extends FunctionalTest
 
     public function testCanIncludeInGoogleSitemapHostMismatchValidationDefaultsToTrue(): void
     {
+        GoogleSitemap::register_dataobject(ExternalHostDataObject::class);
         $used = $this->objFromFixture(ExternalHostDataObject::class, 'ExternalHostDataObjectTest1');
         $this->assertFalse($used->canIncludeInGoogleSitemap());
 
-        $original = Config::inst()->get(ExternalHostDataObject::class, 'validate_host_matching');
         Config::modify()->set(ExternalHostDataObject::class, 'validate_host_matching', false);
 
         $this->assertTrue($used->canIncludeInGoogleSitemap());
-
-        Config::modify()->set(ExternalHostDataObject::class, 'validate_host_matching', $original);
     }
 
     public function testIndexFileWithCustomRoute(): void
