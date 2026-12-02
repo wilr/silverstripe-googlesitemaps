@@ -328,6 +328,7 @@ class GoogleSitemapTest extends FunctionalTest
         $this->assertInstanceOf(Tab::class, $tab);
         $this->assertInstanceOf(DropdownField::class, $tab->fieldByName('Priority'));
         $this->assertInstanceOf(LiteralField::class, $tab->fieldByName('GoogleSitemapIntro'));
+        $this->assertEquals('Unlisted', $tab->fieldByName('Priority')->getSource()['-1']);
     }
 
     public function testGetPriority(): void

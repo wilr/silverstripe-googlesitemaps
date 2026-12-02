@@ -38,7 +38,7 @@ class GoogleSitemapSiteTreeExtension extends GoogleSitemapExtension
         }
 
         $prorities = array(
-            '-1' => _t('GoogleSitemaps.PRIORITYNOTINDEXED', "Not indexed"),
+            '-1' => _t('GoogleSitemaps.PRIORITYNOTINDEXED', "Unlisted"),
             '1.0' => '1 - ' . _t('GoogleSitemaps.PRIORITYMOSTIMPORTANT', "Most important"),
             '0.9' => '2',
             '0.8' => '3',
