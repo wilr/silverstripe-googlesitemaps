@@ -12,3 +12,13 @@ if (!class_exists('Translatable', false)) {
         }
     }
 }
+
+/**
+ * Stubs `Page`, which `ErrorPage` extends and real installs provide, so PHPStan
+ * sees an `ErrorPage` as a `SiteTree`.
+ */
+if (!class_exists('Page', false)) {
+    class Page extends SilverStripe\CMS\Model\SiteTree
+    {
+    }
+}

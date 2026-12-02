@@ -6,6 +6,7 @@ use Exception;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\FunctionalTest;
+use SilverStripe\ErrorPage\ErrorPage;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\Tab;
@@ -15,6 +16,7 @@ use Wilr\GoogleSitemaps\Extensions\GoogleSitemapExtension;
 use Wilr\GoogleSitemaps\GoogleSitemap;
 use Wilr\GoogleSitemaps\Tests\Model\OtherDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\ShowInSearchPage;
+use Wilr\GoogleSitemaps\Tests\Model\SubclassedErrorPage;
 use Wilr\GoogleSitemaps\Tests\Model\TestDataObject;
 use Wilr\GoogleSitemaps\Tests\Model\UnviewableDataObject;
 
@@ -42,6 +44,7 @@ class GoogleSitemapTest extends FunctionalTest
         OtherDataObject::class,
         UnviewableDataObject::class,
         ShowInSearchPage::class,
+        SubclassedErrorPage::class,
     ];
 
     protected static $extra_extensions = [
@@ -272,6 +275,20 @@ class GoogleSitemapTest extends FunctionalTest
         $this->assertListEquals([
             ['Title' => 'Testpage1']
         ], GoogleSitemap::inst()->getItems(SiteTree::class), "There should be only 1 page, other is logged in only");
+    }
+
+    public function testErrorPagesExcluded(): void
+    {
+        $errorPage = ErrorPage::create(['Title' => 'Not found', 'ErrorCode' => 404]);
+        $errorPage->write();
+        $errorPage->publishSingle();
+
+        $subclassed = SubclassedErrorPage::create(['Title' => 'Forbidden', 'ErrorCode' => 403]);
+        $subclassed->write();
+        $subclassed->publishSingle();
+
+        $this->assertFalse($errorPage->canIncludeInGoogleSitemap());
+        $this->assertFalse($subclassed->canIncludeInGoogleSitemap());
     }
 
     public function testAccess(): void
