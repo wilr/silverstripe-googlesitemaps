@@ -24,8 +24,12 @@ class GoogleSitemapExtension extends Extension
     public function canIncludeInGoogleSitemap()
     {
         $can = true;
+        $validateHostMatching = $this->owner->config()->get('validate_host_matching');
+        if ($validateHostMatching === null) {
+            $validateHostMatching = true;
+        }
 
-        if ($this->owner->hasMethod('AbsoluteLink') && $this->owner->config()->get('validate_host_matching')) {
+        if ($this->owner->hasMethod('AbsoluteLink') && $validateHostMatching) {
             $hostHttp = GoogleSitemapExtension::parseUrlHost((string) Director::protocolAndHost());
 
             // Subsite support

@@ -98,6 +98,15 @@ do that, include the following in your \_config.php file.
 
     GoogleSitemap::register_dataobject('MyDataObject');
 
+By default, records are excluded when `AbsoluteLink()` resolves to a different
+host than the current site host. To allow cross-host links for a specific
+class, set:
+
+```yml
+MyDataObject:
+  validate_host_matching: false
+```
+
 If you need to change the frequency of the indexing, you can pass the change
 frequency (daily, weekly, monthly) as a second parameter to register_dataobject(), So
 instead of the previous code you would write:
