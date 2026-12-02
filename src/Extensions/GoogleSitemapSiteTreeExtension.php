@@ -132,7 +132,7 @@ class GoogleSitemapSiteTreeExtension extends GoogleSitemapExtension
         }
 
         $result = parent::canIncludeInGoogleSitemap();
-        if ($tree->getClassName() === ErrorPage::class) {
+        if ($tree instanceof ErrorPage) {
             return false;
         }
 
