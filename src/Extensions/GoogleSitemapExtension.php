@@ -2,7 +2,6 @@
 
 namespace Wilr\GoogleSitemaps\Extensions;
 
-use ReflectionMethod;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Extension;
 use SilverStripe\ORM\DataObject;
@@ -42,7 +41,9 @@ class GoogleSitemapExtension extends Extension
                 }
             }
 
-            $absoluteLink = (new ReflectionMethod($this->owner, 'AbsoluteLink'))->invoke($this->owner);
+            // AbsoluteLink() is not always declared on the class (e.g. provided by an extension), so call it via __call
+            // @phpstan-ignore method.notFound
+            $absoluteLink = $this->owner->AbsoluteLink();
             $objHttp = GoogleSitemapExtension::parseUrlHost(is_string($absoluteLink) ? $absoluteLink : '');
 
             if ($objHttp != $hostHttp) {
