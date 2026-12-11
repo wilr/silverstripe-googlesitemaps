@@ -62,7 +62,7 @@ class GoogleSitemapGenerator
 
             $className = $entry->getField('ClassName');
             $page = (int) $entry->getField('Page');
-            $localeField = $entry->getField('Locale');
+            $localeField = $entry->hasField('Locale') ? $entry->getField('Locale') : null;
             $locale = $localeField ? (string) $localeField : null;
             $unsanitised = str_replace('-', '\\', (string) $className);
 
